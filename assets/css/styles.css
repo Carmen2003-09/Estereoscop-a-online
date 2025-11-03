@@ -1,0 +1,495 @@
+/* assets/css/styles.css */
+:root { 
+  --radius: 24px;
+  --primary-color: #a855f7;
+  --primary-dark: #9333ea;
+  --primary-light: #e9d5ff;
+  --primary-glow: rgba(168, 85, 247, 0.4);
+  --secondary-color: #f0abfc;
+  --accent-color: #fda4af;
+  --text-primary: #ffffff;
+  --text-secondary: #e5e7eb;
+  --text-muted: #d1d5db;
+  --bg-dark: #1a1625;
+  --bg-card: rgba(45, 27, 61, 0.85);
+  --bg-card-hover: rgba(61, 42, 77, 0.9);
+  --transition-speed: 0.4s;
+  --gradient-1: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 50%, #ede9fe 100%);
+  --gradient-2: linear-gradient(135deg, #c4b5fd 0%, #a78bfa 50%, #8b5cf6 100%);
+}
+
+* { 
+  box-sizing: border-box;
+}
+
+html, body { 
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+body { 
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #0f0a15 0%, #1a1625 30%, #2d1b3d 60%, #1a1625 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+}
+
+/* Header personalizado */
+.header-custom {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.4) !important;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+  color: var(--text-primary);
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--gradient-2);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(168, 85, 247, 0.5);
+  transition: all var(--transition-speed) ease;
+}
+
+.logo-icon:hover {
+  transform: translateY(-3px) rotate(5deg) scale(1.05);
+  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.7);
+}
+
+/* Botones interactivos */
+.interactive-btn {
+  transition: all var(--transition-speed) ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.interactive-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.interactive-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.interactive-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6);
+}
+
+.interactive-btn:active {
+  transform: translateY(0);
+}
+
+/* Cards interactivas */
+.card-interactive {
+  transition: all var(--transition-speed) ease;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(15px);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+}
+
+.card-interactive:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(168, 85, 247, 0.4) !important;
+  border-color: rgba(168, 85, 247, 0.5);
+  background: var(--bg-card-hover) !important;
+}
+
+.card-header {
+  background: var(--gradient-2) !important;
+  border-bottom: 1px solid rgba(168, 85, 247, 0.4) !important;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0 !important;
+  color: var(--text-primary);
+}
+
+.card-header .fw-semibold,
+.card-header .text-primary {
+  color: var(--text-primary) !important;
+}
+
+/* Viewer con efectos */
+.viewer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: radial-gradient(ellipse at center, #0f0a15 0%, #1a1625 50%, #0a0510 100%);
+  overflow: hidden;
+  border-bottom-left-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+  box-shadow: inset 0 0 120px rgba(168, 85, 247, 0.15);
+}
+
+.viewer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(168, 85, 247, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(240, 171, 252, 0.2) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.viewer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.loading-spinner {
+  pointer-events: all;
+}
+
+/* Responsividad mejorada */
+@media (max-width: 1200px) {
+  .col-xl-8 {
+    margin-bottom: 1.5rem;
+  }
+  
+  .col-xl-4 {
+    width: 100%;
+  }
+}
+
+@media (max-width: 992px) {
+  .header-custom .container {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .header-custom h1 {
+    font-size: 1.1rem;
+  }
+  
+  .header-custom small {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .viewer { 
+    aspect-ratio: 20 / 9;
+  }
+  
+  .header-custom {
+    padding: 0.75rem 0 !important;
+  }
+  
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+  }
+  
+  .header-custom h1 {
+    font-size: 1rem;
+  }
+  
+  .header-custom small {
+    display: none;
+  }
+  
+  .card-header {
+    padding: 0.75rem 1rem !important;
+    font-size: 0.9rem;
+  }
+  
+  .card-body {
+    padding: 1rem !important;
+  }
+  
+  .form-label {
+    font-size: 0.9rem;
+  }
+  
+  .badge {
+    font-size: 0.75rem;
+    padding: 0.35em 0.65em;
+  }
+}
+
+@media (max-width: 576px) {
+  .header-custom .container {
+    padding: 0 1rem;
+  }
+  
+  main.container {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+  
+  .viewer {
+    aspect-ratio: 16 / 9;
+  }
+  
+  .card-interactive {
+    border-radius: 16px;
+  }
+  
+  .card-header {
+    border-radius: 15px 15px 0 0 !important;
+  }
+  
+  .btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+  }
+}
+
+canvas { 
+  display: block; 
+  width: 100% !important; 
+  height: 100% !important;
+  position: relative;
+  z-index: 2;
+}
+
+/* Range inputs personalizados */
+.custom-range {
+  height: 8px;
+  cursor: pointer;
+}
+
+.custom-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gradient-2);
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(168, 85, 247, 0.7);
+  transition: all var(--transition-speed) ease;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.custom-range::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+  box-shadow: 0 5px 15px rgba(168, 85, 247, 0.9);
+}
+
+.custom-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gradient-2);
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 3px 10px rgba(168, 85, 247, 0.7);
+  transition: all var(--transition-speed) ease;
+}
+
+.custom-range::-moz-range-thumb:hover {
+  transform: scale(1.3);
+  box-shadow: 0 5px 15px rgba(168, 85, 247, 0.9);
+}
+
+/* Botones de carga de archivos */
+.file-upload-btn {
+  cursor: pointer;
+  display: block;
+}
+
+.file-upload-content {
+  padding: 18px;
+  border: 2px dashed rgba(192, 132, 252, 0.4);
+  border-radius: 16px;
+  text-align: center;
+  transition: all var(--transition-speed) ease;
+  background: rgba(192, 132, 252, 0.08);
+}
+
+.file-upload-content:hover {
+  border-color: rgba(192, 132, 252, 0.7);
+  background: rgba(192, 132, 252, 0.15);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(192, 132, 252, 0.3);
+}
+
+.file-upload-content i {
+  font-size: 1.6rem;
+  color: var(--primary-color);
+  display: block;
+  margin-bottom: 5px;
+}
+
+.file-upload-btn input:focus + .file-upload-content {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.3rem rgba(192, 132, 252, 0.3);
+}
+
+/* Footer personalizado */
+.footer-custom {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(15px);
+  border-top: 1px solid rgba(168, 85, 247, 0.4) !important;
+  color: var(--text-secondary);
+}
+
+.footer-custom .text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* Badges animados */
+.badge {
+  transition: all var(--transition-speed) ease;
+}
+
+.badge:hover {
+  transform: scale(1.05);
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-interactive {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Efectos de scroll suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Mejoras de accesibilidad */
+.interactive-btn:focus,
+.custom-range:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Mejoras de contraste de texto */
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.form-label {
+  color: var(--text-primary) !important;
+}
+
+small {
+  color: var(--text-secondary) !important;
+}
+
+/* Mejoras para badges */
+.badge {
+  color: var(--text-primary) !important;
+  font-weight: 500;
+}
+
+.badge.bg-secondary {
+  background-color: rgba(168, 85, 247, 0.3) !important;
+  color: var(--text-primary) !important;
+}
+
+.badge.bg-success {
+  background-color: rgba(34, 197, 94, 0.3) !important;
+  color: #ffffff !important;
+}
+
+.badge.bg-warning {
+  background-color: rgba(234, 179, 8, 0.3) !important;
+  color: #ffffff !important;
+}
+
+.badge.bg-danger {
+  background-color: rgba(239, 68, 68, 0.3) !important;
+  color: #ffffff !important;
+}
+
+/* Estilos para modo VR en pantalla completa */
+body.vr-mode {
+  overflow: hidden;
+}
+
+#viewerCard.vr-fullscreen {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  z-index: 9999;
+  background: #000000 !important;
+}
+
+#viewerCard.vr-fullscreen .card-header {
+  display: none !important;
+}
+
+#viewerCard.vr-fullscreen .card-body {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  position: relative !important;
+}
+
+#viewer.vr-fullscreen {
+  width: 100vw !important;
+  height: 100vh !important;
+  aspect-ratio: unset !important;
+  border-radius: 0 !important;
+  background: #000000 !important;
+  display: block !important;
+  position: relative !important;
+}
+
+#viewer.vr-fullscreen::before {
+  display: none !important;
+}
+
+#viewer.vr-fullscreen canvas {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+}
+
+/* Ocultar todos los elementos en modo VR */
+body:has(#viewerCard.vr-fullscreen) #mainHeader,
+body:has(#viewerCard.vr-fullscreen) #mainFooter,
+body:has(#viewerCard.vr-fullscreen) #controlsCol,
+body:has(#viewerCard.vr-fullscreen) #btnVR {
+  display: none !important;
+}
